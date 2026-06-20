@@ -29,7 +29,11 @@ jobs:
 
       - name: Install pmbootstrap from git
         run: |
-          git clone --depth=1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git
+          # Pinned to the latest stable release: master HEAD includes
+          # e14f4169 ("pmb.build: Make strict the default behavior"), which
+          # zaps chroot_native after every package build during `pmbootstrap
+          # install` and crashes blockdevice creation (chroot_native missing).
+          git clone --depth=1 --branch 3.10.1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git
           mkdir -p ~/.local/bin
           ln -s "$PWD/pmbootstrap/pmbootstrap.py" ~/.local/bin/pmbootstrap
           pmbootstrap --version
